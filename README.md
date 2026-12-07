@@ -20,6 +20,10 @@ Open http://localhost:5173 and upload a .docx. `samples/sample-thesis.docx` has 
 | `npm run pretty`    | Format with oxfmt                       |
 | `npm run sample`    | Regenerate `samples/sample-thesis.docx` |
 
+## Deploy
+
+Pushing to `main` builds, tests and publishes the site to GitHub Pages (`.github/workflows/deploy.yml`). In the repo's Settings → Pages, set Source to GitHub Actions once.
+
 ## How a check works
 
 1. `lib/document` reads the .docx into paragraphs and splits it at the last "References" heading.
