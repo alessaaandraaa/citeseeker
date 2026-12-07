@@ -1,0 +1,35 @@
+.comparison {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  font-size: 21px;
+}
+
+.row {
+  display: contents;
+}
+
+.comparison dt {
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.comparison dd {
+  margin: 0;
+  min-width: 0;
+}
+
+.emphasis {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .comparison {
+    grid-template-columns: 1fr;
+  }
+}

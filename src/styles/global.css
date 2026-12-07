@@ -1,0 +1,47 @@
+:root {
+  --color-canvas: #ede9de;
+  --color-surface: #c9c2b2;
+  --color-accent: #a35139;
+  --color-text: #1c2632;
+  --color-text-muted: #2c3b4e;
+  --color-highlight: #feb161;
+  --color-on-accent: #ffffff;
+
+  --font-body: 'Inria Serif', Georgia, 'Times New Roman', serif;
+  --font-tagline: 'Italiana', 'Inria Serif', Georgia, serif;
+
+  --page-width: 1380px;
+  --radius-button: 15px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--color-canvas);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+button {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}

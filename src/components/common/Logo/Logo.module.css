@@ -1,0 +1,14 @@
+.logo {
+  display: block;
+  width: auto;
+  height: 0.735em;
+  fill: var(--color-text);
+}
+
+.large {
+  font-size: clamp(64px, 11vw, 128px);
+}
+
+.small {
+  font-size: clamp(36px, 5vw, 56px);
+}

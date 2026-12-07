@@ -1,0 +1,10 @@
+.strong,
+.accent {
+  background: none;
+  color: inherit;
+  font-weight: 700;
+}
+
+.accent {
+  color: var(--color-accent);
+}
