@@ -4,7 +4,6 @@ import type { PaperReport } from '../../../lib/types'
 import { AppHeader } from '../../common/AppHeader/AppHeader'
 import { Button } from '../../common/Button/Button'
 import { FormattingList } from '../FormattingList/FormattingList'
-import { NearMissList } from '../NearMissList/NearMissList'
 import { ResultTabs } from '../ResultTabs/ResultTabs'
 import { UncitedList } from '../UncitedList/UncitedList'
 import { UnlistedList } from '../UnlistedList/UnlistedList'
@@ -22,7 +21,6 @@ function countIssues(report: PaperReport): Record<ResultTabId, number> {
   return {
     unlisted: report.unlisted.length,
     uncited: report.uncited.length,
-    'near-miss': report.nearMisses.length,
     formatting: report.formatting.length,
     unrecognized: report.unreadableCitations.length + report.unreadableReferences.length
   }
@@ -59,7 +57,6 @@ export function ResultsPage({ report, fileName, styleLabel, onCheckAnother }: Re
           </h2>
           {activeTab === 'unlisted' && <UnlistedList issues={report.unlisted} emptyMessage={tab.empty} />}
           {activeTab === 'uncited' && <UncitedList references={report.uncited} emptyMessage={tab.empty} />}
-          {activeTab === 'near-miss' && <NearMissList issues={report.nearMisses} emptyMessage={tab.empty} />}
           {activeTab === 'formatting' && <FormattingList issues={report.formatting} emptyMessage={tab.empty} />}
           {activeTab === 'unrecognized' && (
             <UnrecognizedList

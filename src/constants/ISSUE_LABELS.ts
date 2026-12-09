@@ -1,9 +1,4 @@
-import type { FormattingRule, NearMissReason } from '../lib/types'
-
-export const NEAR_MISS_LABELS: Record<NearMissReason, string> = {
-  year: 'Different year',
-  name: 'Similar name'
-}
+import type { FormattingRule } from '../lib/types'
 
 export const UNREADABLE_LABELS = {
   citation: 'Could not read this citation',

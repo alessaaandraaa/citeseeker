@@ -79,22 +79,12 @@ export interface UnlistedIssue {
   occurrences: number
 }
 
-export type NearMissReason = 'year' | 'name'
-
-export interface NearMissIssue {
-  citation: Citation
-  reference: Reference
-  reason: NearMissReason
-  occurrences: number
-}
-
 export interface PaperReport {
   citationCount: number
   matchedCount: number
   referenceCount: number
   unlisted: UnlistedIssue[]
   uncited: Reference[]
-  nearMisses: NearMissIssue[]
   formatting: FormattingIssue[]
   unreadableCitations: UnreadableCitation[]
   unreadableReferences: UnreadableReference[]

@@ -28,8 +28,8 @@ Pushing to `main` builds, tests and publishes the site to GitHub Pages (`.github
 
 1. `lib/document` reads the .docx into paragraphs and splits it at the last "References" heading.
 2. `lib/styles/apa` finds in-text citations and parses each reference entry into first-author surname and year.
-3. `lib/matching` pairs them: exact match, near-miss (same surname with a different year, or same year with a similar surname), or unmatched.
-4. Formatting problems are collected along the way: `lib/styles/apa/checkFormatting.ts` checks each citation as written ("et al.", "&" vs "and", missing comma, 3+ authors, order inside parentheses), and `lib/formatting` checks that the reference list is alphabetical.
+3. `lib/matching` pairs them by first-author surname and year. A citation with no exact match is unlisted, and a reference no citation matches is uncited.
+4. Formatting problems are collected along the way: `lib/styles/apa/checkFormatting.ts` checks each citation as written ("et al.", "&" vs "and", missing comma, 3+ authors, order inside parentheses), and `lib/formatting` checks that the reference list is alphabetical (within each section, when the list is split under subheaders like "Books").
 
 ## Layout
 
