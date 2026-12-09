@@ -17,7 +17,10 @@ export function ResultTabs({ active, counts, onChange }: ResultTabsProps) {
           role='tab'
           aria-selected={active === id}
           className={styles.tab}
-          onClick={() => onChange(id)}
+          onClick={(event) => {
+            event.currentTarget.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' })
+            onChange(id)
+          }}
         >
           <span>{RESULT_TABS[id].label}</span>
           <span className={styles.count}>{counts[id]}</span>
