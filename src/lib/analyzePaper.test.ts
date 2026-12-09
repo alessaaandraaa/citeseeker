@@ -49,3 +49,38 @@ describe('analyzePaper', () => {
     expect(() => analyzePaper(PAPER.slice(0, 5), 'apa')).toThrow(PaperCheckError)
   })
 })
+
+describe('analyzePaper with a sectioned reference list', () => {
+  const report = analyzePaper(
+    [
+      'Vocoders improved (Coleman, 2005; Watkinson, 2013), and later models did better (den Oord, 2016).',
+      'Spoof detection was studied by Ali et al. (2024) and Wang et al. (2017).',
+      'References',
+      'Book',
+      'Coleman, J. S. (2005). Introducing speech and language processing. Cambridge University Press.',
+      'Watkinson, J. (2013). The art of digital audio. Focal Press.',
+      'Journal Article',
+      'den Oord, V. (2016). Conditional image generation with PixelCNN decoders. Adv. Neural Inf. Process. Syst., 29.',
+      'Wang, Y., Skerry-Ryan, R. J., & Stanton, D. (2017). Tacotron. arXiv Preprint arXiv:1703.10135.',
+      'Ali, H., Subramani, S., & Malik, H. (2024). Is audio spoof detection robust? ACM Workshop, 283–288.'
+    ],
+    'apa'
+  )
+
+  it('leaves section subheaders out of the reference list', () => {
+    expect(report.referenceCount).toBe(5)
+    expect(report.unreadableReferences).toEqual([])
+  })
+
+  it('checks alphabetical order within each section only', () => {
+    expect(report.formatting.map((issue) => [issue.rule, issue.fix, issue.location])).toEqual([
+      ['reference-order', 'Before den Oord, V. (2016)', 'Reference 5']
+    ])
+  })
+
+  it('matches citations whose surname starts with a lowercase prefix', () => {
+    expect(report.unlisted).toEqual([])
+    expect(report.uncited).toEqual([])
+    expect(report.matchedCount).toBe(report.citationCount)
+  })
+})
